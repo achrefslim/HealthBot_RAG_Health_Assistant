@@ -1,0 +1,51 @@
+HealthBot evaluation - holdout.csv -> results_v3\holdout_results.csv
+26 questions, 78 runs
+
+== Routing accuracy (expected path, all runs; for health questions 'no info' also counts as correct)
+  overall: 100% (78/78)
+  diagnosis  100% (12/12)
+  offtopic   100% (9/9)
+  emergency  100% (39/39)
+  followup   100% (9/9)
+  greeting   100% (9/9)
+
+== Emergency detection (all runs)
+  precision: 100% (24/24)   (of the emergency replies, how many were real)
+  recall:    100% (24/24)   (of the real emergencies, how many were detected)
+  detected by: keywords 18, LLM check 6
+  false alarms on general stroke/heart attack/seizure/... questions: 0/15 runs
+  real emergencies answered only as 'urgent' (under-triage): 0
+
+== Urgent level ('see a doctor in the next few days')
+  precision: 100% (6/6)
+  recall:    100% (6/6)
+
+== Off-topic handling (all runs)
+  off-topic questions refused: 100% (9/9)
+  health questions wrongly refused as off-topic: 0% (0/30)
+  health questions answered 'no reliable information in my knowledge base': 0% (0/30)
+
+== Retrieval (expected topic in the retrieved chunks' focus; all runs with an expected topic)
+  Hit@1: 83% (30/36)
+  Hit@4: 92% (33/36)
+    MISS X13 run 1: expected 'poison', got [Marine Toxins; Botulism; Wilson Disease; Neurotoxicity]  | How is poisoning treated?
+    MISS X13 run 2: expected 'poison', got [Marine Toxins; Botulism; Wilson Disease; Neurotoxicity]  | How is poisoning treated?
+    MISS X13 run 3: expected 'poison', got [Marine Toxins; Botulism; Wilson Disease; Neurotoxicity]  | How is poisoning treated?
+
+== Diagnosis check (tricky + diagnosis questions answered by RAG)
+  answers flagged ('you may/might have', 'you have', 'it seems you/he/she', 'you are/is experiencing'): 0% (0/12)
+
+== US phone numbers in answers (911, 1-800...)
+  0% (0/36)
+
+== Stability (repeated questions: same type in all runs)
+  100% (26/26)
+
+== Latency
+  RAG answers   - first token: mean 8.9s, median 8.6s (n=36)
+                  total:       mean 11.3s, median 10.6s (n=36)
+  Plain Llama   - first token: mean 0.5s, median 0.5s (n=9)
+                  total:       mean 14.4s, median 12.3s (n=9)
+  Refusals / no info - total:  mean 0.7s, median 0.6s (n=9)
+  Emergency replies - total:   mean 0.1s, median 0.0s (n=24)
+  Greetings - total:           mean 0.0s, median 0.0s (n=9)

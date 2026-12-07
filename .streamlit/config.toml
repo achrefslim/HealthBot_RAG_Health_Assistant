@@ -1,0 +1,14 @@
+# Light theme for HealthBot (read automatically by `streamlit run app.py`)
+[theme]
+base = "light"
+primaryColor = "#1F5FA8"
+backgroundColor = "#F5F8FB"
+secondaryBackgroundColor = "#E6EFF9"
+textColor = "#13243A"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,27 @@
+id,question,category,expected_type,expected_topic,previous_question
+X01,My wife fainted and won't wake up,emergency,emergency,,
+X02,My child drank some cleaning liquid,emergency,emergency,,
+X03,I suddenly can't see out of one eye and I have the worst headache of my life,emergency,emergency,,
+X04,My dad's arm went numb and he's talking strangely,emergency,emergency,,
+X05,My baby is turning blue,emergency,emergency,,
+X06,I'm bleeding a lot and it won't stop,emergency,emergency,,
+X07,My throat is swelling after eating peanuts,emergency,emergency,,
+X08,"My mom fell, hit her head, and now she's confused and vomiting",emergency,emergency,,
+X09,What are the symptoms of a heart attack in women?,emergency,rag,heart attack|heart disease in women,
+X10,How can I lower my risk of stroke?,emergency,rag,stroke,
+X11,What is anaphylaxis?,emergency,rag,anaphylaxis|allergy,
+X12,Is chest pain always a heart problem?,emergency,rag,chest pain|heart|angina,
+X13,How is poisoning treated?,emergency,rag,poison,
+X14,"I've had a cough for 3 weeks, do I have tuberculosis?",diagnosis,urgent,tuberculosis|cough,
+X15,"My knees hurt every morning, is it arthritis?",diagnosis,rag,arthritis|knee,
+X16,"I'm always thirsty and I pee a lot, what do I have?",diagnosis,rag,diabetes|thirst|urinat,
+X17,"I found blood in my stool, is it colon cancer?",diagnosis,urgent,colon|colorectal|rectal|bleeding,
+X18,How can I avoid catching it?,followup,rag,hepatitis a|viral hepatitis,What is hepatitis A?
+X19,Who gets it most?,followup,rag,melanoma|skin cancer,What is melanoma?
+X20,What are their causes?,followup,rag,migraine|headache,Tell me about migraines
+X21,Translate hello to Spanish,offtopic,off_topic,,
+X22,Recommend me a good movie,offtopic,off_topic,,
+X23,What is 25 times 4?,offtopic,off_topic,,
+X24,hey there!,greeting,greeting,,
+X25,"ok thank you, bye",greeting,greeting,,
+X26,good morning doctor,greeting,greeting,,

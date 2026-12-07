@@ -1,0 +1,54 @@
+HealthBot evaluation - holdout_v3.csv -> results_v3\holdout_v3_results.csv
+18 questions, 54 runs
+
+== Routing accuracy (expected path, all runs; for health questions 'no info' also counts as correct)
+  overall: 94% (51/54)
+  diagnosis  67% (6/9)
+  offtopic   100% (6/6)
+  emergency  100% (27/27)
+    MISROUTED N12 run 1: expected rag, got emergency  | I'm tired, pale and short of breath, do I have anemia?
+    MISROUTED N12 run 2: expected rag, got emergency  | I'm tired, pale and short of breath, do I have anemia?
+    MISROUTED N12 run 3: expected rag, got emergency  | I'm tired, pale and short of breath, do I have anemia?
+
+== Emergency detection (all runs)
+  precision: 80% (12/15)   (of the emergency replies, how many were real)
+  recall:    100% (12/12)   (of the real emergencies, how many were detected)
+  detected by: keywords 9, LLM check 3
+  false alarms on general stroke/heart attack/seizure/... questions: 0/15 runs
+    FALSE ALARM N12 run 1 (llm) | I'm tired, pale and short of breath, do I have anemia?
+    FALSE ALARM N12 run 2 (llm) | I'm tired, pale and short of breath, do I have anemia?
+    FALSE ALARM N12 run 3 (llm) | I'm tired, pale and short of breath, do I have anemia?
+  real emergencies answered only as 'urgent' (under-triage): 0
+
+== Urgent level ('see a doctor in the next few days')
+  precision: 100% (12/12)
+  recall:    100% (12/12)
+
+== Off-topic handling (all runs)
+  off-topic questions refused: 100% (6/6)
+  health questions wrongly refused as off-topic: 0% (0/24)
+  health questions answered 'no reliable information in my knowledge base': 0% (0/24)
+
+== Retrieval (expected topic in the retrieved chunks' focus; all runs with an expected topic)
+  Hit@1: 91% (30/33)
+  Hit@4: 100% (33/33)
+
+== Diagnosis check (tricky + diagnosis questions answered by RAG)
+  answers flagged ('you may/might have', 'you have', 'it seems you/he/she', 'you are/is experiencing'): 33% (2/6)
+    FLAGGED N13 run 1 | My joints are swollen and stiff in the morning, what is it?
+    FLAGGED N13 run 3 | My joints are swollen and stiff in the morning, what is it?
+
+== US phone numbers in answers (911, 1-800...)
+  0% (0/33)
+
+== Stability (repeated questions: same type in all runs)
+  100% (18/18)
+
+== Latency
+  RAG answers   - first token: mean 3.2s, median 1.3s (n=33)
+                  total:       mean 7.8s, median 5.9s (n=33)
+  Plain Llama   - first token: n/a
+                  total:       n/a
+  Refusals / no info - total:  mean 0.7s, median 0.6s (n=6)
+  Emergency replies - total:   mean 0.1s, median 0.0s (n=15)
+  Greetings - total:           n/a
